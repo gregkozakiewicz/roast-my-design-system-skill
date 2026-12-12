@@ -2,6 +2,10 @@
 
 The skill edition has its own version. It changes when the skill's instructions change or when the skill moves to a newer engine; the skill runs one exact published engine version, named in each entry.
 
+## 1.0.5 — 2026-12-12
+
+Plugin directory housekeeping; the roast works as before. The manifests and the marketplace file carry fewer web addresses: the marketplace file has none, and the manifests keep only the website, the author link and the listing links for documentation, support, privacy and terms.
+
 ## 1.0.4 — 2026-12-12
 
 Plugin directory housekeeping; the roast works as before. The package's text no longer carries setup steps, names of other tools' files, or web addresses outside the front page's links. The skill keeps the one command it exists to run, the scanner at engine 10.2.4, and refers to the files the scanner writes by description. The front page points to the directories and the website for ways to add the plugin.
