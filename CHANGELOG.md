@@ -1,6 +1,10 @@
 # Changelog
 
-The skill edition has its own version. It changes when the skill's instructions change, not when the engine does; the skill always runs the latest published engine from npm.
+The skill edition has its own version. It changes when the skill's instructions change or when the skill moves to a newer engine; the skill runs one exact engine version from npm, named in each entry.
+
+## 1.0.3 — 2026-12-12
+
+The skill now runs the scanner at one exact version, 10.2.4, in place of whatever npm calls latest, so what the plugin runs is fixed and can be reviewed. Engine 10.2.4 has no dependencies and no install scripts.
 
 ## 1.0.2 — 2026-12-12
 
