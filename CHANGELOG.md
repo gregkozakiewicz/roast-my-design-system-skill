@@ -4,7 +4,7 @@ The skill edition has its own version. It changes when the skill's instructions 
 
 ## 1.0.1 — 2026-12-12
 
-Plugin directory housekeeping, nothing changes in the skill. The plugin now ships one image instead of three identical copies: `assets/icon.png`, named as the listing icon in `.claude-plugin/plugin.json` (`icon`) and as both the Codex composer icon and logo in the root `plugin.json`. `assets/logo.png` and `.claude-plugin/icon.png` are gone.
+Plugin directory housekeeping; nothing changes in the skill. The plugin now ships no images. The Roast mark was in the package three times, as an icon beside the Claude manifest and as an icon and a logo in the assets folder, and the Claude plugin directory refuses images it cannot check. All three copies are gone, along with the two icon paths in the Codex section of the root manifest. The icon is set on each directory listing instead, so the package holds only text.
 
 ## 1.0.0 — 2026-11-07
 

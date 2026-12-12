@@ -36,9 +36,7 @@
         "defaultPrompt": [
           "Roast my design system"
         ],
-        "brandColor": "#655192",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "brandColor": "#655192"
       }
     }
   }

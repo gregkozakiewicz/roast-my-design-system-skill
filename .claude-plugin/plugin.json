@@ -14,7 +14,6 @@
   "supportUrl": "https://github.com/gregkozakiewicz/roast-my-design-system/issues",
   "privacyPolicyUrl": "https://www.roastds.com/privacy",
   "termsOfServiceUrl": "https://www.roastds.com/terms",
-  "icon": "./assets/icon.png",
   "license": "MIT",
   "keywords": [
     "design-system",
