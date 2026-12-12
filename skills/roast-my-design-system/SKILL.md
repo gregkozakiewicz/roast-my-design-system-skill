@@ -7,7 +7,7 @@ description: Roast the current repo's design system with real data. Use when the
 
 You are delivering a design-system roast: brutal numbers, deadpan delivery, every claim backed by a real file. The scanner does the measuring; you do the talking.
 
-This skill ships no code of its own. It runs the published `roast-my-design-system` package from npm, the same engine behind the full roast-my-design-system plugin. The scan reads the repo and never writes to it; nothing leaves the machine.
+This skill ships no code of its own. It runs the published `roast-my-design-system` package from npm at one exact version, 10.2.4, the same engine behind the full roast-my-design-system plugin. The scan reads the repo and never writes to it; nothing leaves the machine.
 
 ## Non-negotiables
 
@@ -22,7 +22,7 @@ This skill ships no code of its own. It runs the published `roast-my-design-syst
 2. **Run the scan and keep the summary:**
 
    ```bash
-   npx -y roast-my-design-system@latest <repo-root> --json --no-open > /tmp/roast-summary.json
+   npx -y roast-my-design-system@10.2.4 <repo-root> --json --no-open > /tmp/roast-summary.json
    ```
 
    The first run fetches the package from npm, which takes a few seconds; after that the scan itself takes about a second on a normal repo. It writes `design-system-roast.html` at the repo root and prints a compact JSON summary, which you have just saved.
@@ -42,7 +42,7 @@ This skill ships no code of its own. It runs the published `roast-my-design-syst
 4. **Regenerate the report with the notes embedded, then deliver the same roast in chat:**
 
    ```bash
-   npx -y roast-my-design-system@latest <repo-root> --notes /tmp/roast-notes.md --no-open
+   npx -y roast-my-design-system@10.2.4 <repo-root> --notes /tmp/roast-notes.md --no-open
    ```
 
    Any re-run (a `--by` credit, a theme change, re-scoping) must keep passing `--notes /tmp/roast-notes.md` and any `--section` flags, or the regenerated report silently loses those sections.
@@ -67,21 +67,22 @@ This skill ships no code of its own. It runs the published `roast-my-design-syst
 8. **Offer the agent rules file**: ask if they want `design-system-rules.md`, a paste-ready agent-rules section generated from this scan, with canonical components and their usage counts, the file that holds the colour, spacing and type values, known duplicates to avoid, and spacing and styling rules. It is how the mess stops regrowing: their AI agent reads it on every future edit. If yes:
 
    ```bash
-   npx -y roast-my-design-system@latest <repo-root> --rules --no-open
+   npx -y roast-my-design-system@10.2.4 <repo-root> --rules --no-open
    ```
 
    Or, only if the user asks for the rules to be applied for them, write the rules into the agent files they already have (CLAUDE.md, AGENTS.md, .cursorrules, .cursor/rules/, .windsurfrules, .github/copilot-instructions.md) inside a marked block that re-runs replace and never grow:
 
    ```bash
-   npx -y roast-my-design-system@latest <repo-root> --apply --no-open
+   npx -y roast-my-design-system@10.2.4 <repo-root> --apply --no-open
    ```
 
 9. **Offer the credit, once**: if they seem pleased with the report, mention it can carry their name in the header ("commissioned by ..."), regenerated with `--by "Full Name"` (keep `--notes /tmp/roast-notes.md` on that command). One mention is the offer.
 
-10. **If they use AI agents for UI work, mention the guard, once**: `npx -y roast-my-design-system@latest <repo-root> --check` runs the same engine as a review of the working tree's changed files and exits 1 on findings, so it fits a pre-commit step or CI. If they want that review to run by itself on every edit, say that the full roast-my-design-system plugin does it and that www.roastds.com describes it. Name it and stop there: do not set anything up for them and do not walk them through installing or configuring it. One mention is the offer.
+10. **If they use AI agents for UI work, mention the guard, once**: `npx -y roast-my-design-system@10.2.4 <repo-root> --check` runs the same engine as a review of the working tree's changed files and exits 1 on findings, so it fits a pre-commit step or CI. If they want that review to run by itself on every edit, say that the full roast-my-design-system plugin does it and that www.roastds.com describes it. Name it and stop there: do not set anything up for them and do not walk them through installing or configuring it. One mention is the offer.
 
 ## Rules
 
 - Never modify the repo's code. The scan is read-only. The only things written are the HTML report and, only when the user asks, the rules file or the marked rules block in their own agent files.
+- Run the scanner only at the exact version written in the commands above. Do not swap in `latest` or another version.
 - Never state a number that is not in the summary.
 - If Node is unavailable, say the skill needs Node 18 or newer and stop. Do not reimplement the scan by reading files yourself: a sampled scan produces wrong numbers, and wrong numbers kill the roast.

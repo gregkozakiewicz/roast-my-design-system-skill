@@ -40,7 +40,7 @@ Either way, the first thing to say is "roast my design system".
 
 ## What it runs and writes
 
-The skill runs one thing: the `roast-my-design-system` package from npm, through `npx`. The scan reads your repo and does not change your code. It writes `design-system-roast.html` at the repo root. If you ask for the rules file, it writes `design-system-rules.md`, and only if you ask for the rules to be applied, it adds a marked block to the agent files you already have. Nothing is sent anywhere; the only network use is npm fetching the package.
+The skill runs one thing: the `roast-my-design-system` package from npm, through `npx`, at one exact version (10.2.4). That version has no dependencies and no install scripts, so nothing else is fetched or run. The scan reads your repo and does not change your code. It writes `design-system-roast.html` at the repo root. If you ask for the rules file, it writes `design-system-rules.md`, and only if you ask for the rules to be applied, it adds a marked block to the agent files you already have. Nothing is sent anywhere; the only network use is npm fetching the package.
 
 ## Troubleshooting
 
